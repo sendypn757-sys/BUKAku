@@ -5,6 +5,7 @@ import Cart from './Cart'
 import Detail from './Detail'
 import Checkout from './Checkout'
 import Auth from './Auth'
+import Admin from './Admin'
 import { Orders, Profile } from './Account'
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
         </Link>
         <nav className="flex gap-4 font-medium">
           <Link to="/keranjang" className="py-2">Keranjang ({count})</Link>
+          {user?.role === 'admin' && <Link to="/admin" className="py-2">Admin</Link>}
           <Link to={user ? '/profil' : '/masuk'} className="py-2">{user ? user.name : 'Masuk'}</Link>
         </nav>
       </header>
@@ -31,6 +33,7 @@ export default function App() {
           <Route path="/keranjang" element={<Cart cart={cart} change={change} />} />
           <Route path="/buku/:id" element={<Detail add={(id) => change(id, 1)} />} />
           <Route path="/checkout" element={<Checkout cart={cart} clear={() => setCart({})} />} />
+          <Route path="/admin" element={<Admin user={user} />} />
           <Route path="/masuk" element={<Auth login={login} />} />
           <Route path="/pesanan" element={<Orders />} />
           <Route path="/profil" element={<Profile user={user} logout={() => login(null)} />} />

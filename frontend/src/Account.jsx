@@ -34,7 +34,7 @@ export function Orders() {
       {!error && !orders.length && <p>Belum ada pesanan. <Link to="/" className="underline">Mulai belanja</Link></p>}
       {orders.map((o) => (
         <article key={o.no} className="bg-white rounded-xl p-4 mb-3">
-          <p className="font-semibold">{o.no}</p><p>{o.status}</p><p>{rupiah(o.total)}</p>
+          <p className="font-semibold">{o.no}</p><p>{o.status}{o.resi && ` · Resi: ${o.resi}`}</p><p>{rupiah(o.total)}</p>
           {o.status === 'Menunggu pembayaran' && (
             <div className="flex gap-2 mt-2">
               <button onClick={() => pay(o.id)} className="btn">Bayar sekarang</button>

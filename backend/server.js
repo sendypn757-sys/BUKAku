@@ -12,11 +12,75 @@ const app = express()
 app.use(helmet(), express.json())
 const limit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30 })
 const fail = (res, code, message) => res.status(code).json({ message })
-const session = (u) => ({ name: u.name, email: u.email, token: jwt.sign({ id: u.id }, JWT_SECRET, { expiresIn: '1d' }) })
+const session = (u) => ({ name: u.name, email: u.email, role: u.role, token: jwt.sign({ id: u.id }, JWT_SECRET, { expiresIn: '1d' }) })
 const auth = (req, res, next) => {
   try { req.user = jwt.verify(req.headers.authorization?.split(' ')[1], JWT_SECRET); next() }
   catch { fail(res, 401, 'Silakan masuk lagi.') }
 }
+
+const STATUSES = ['Menunggu pembayaran', 'Dibayar', 'Dikemas', 'Dikirim', 'Selesai', 'Dibatalkan']
+// Mengubah status pesanan; jika dibatalkan, stok buku dikembalikan (hanya sekali)
+async function setStatus(id, status, resi) {
+  const db = await pool.connect()
+  try {
+    await db.query('BEGIN')
+    const old = (await db.query('SELECT status FROM orders WHERE id=$1 FOR UPDATE', [id])).rows[0]?.status
+    if (!old || old === 'Dibatalkan') { await db.query('ROLLBACK'); return false }
+    await db.query('UPDATE orders SET status=$1, resi=COALESCE($2, resi) WHERE id=$3', [status, resi ?? null, id])
+    if (status === 'Dibatalkan') await db.query(
+      'UPDATE books b SET stock = b.stock + oi.qty FROM order_items oi WHERE oi.order_id=$1 AND b.id=oi.book_id', [id])
+    await db.query('COMMIT')
+    return true
+  } catch (e) { await db.query('ROLLBACK'); throw e } finally { db.release() }
+}
+const admin = async (req, res, next) => {
+  const u = (await pool.query('SELECT role FROM users WHERE id=$1', [req.user.id])).rows[0]
+  if (u?.role !== 'admin') return fail(res, 403, 'Khusus admin.')
+  next()
+}
+const validBook = (b) => b.title?.trim() && b.author?.trim() && b.category?.trim() &&
+  Number.isInteger(b.price) && b.price >= 0 && Number.isInteger(b.stock) && b.stock >= 0
+const PAID = "('Dibayar','Dikemas','Dikirim','Selesai')"
+
+app.get('/api/admin/stats', auth, admin, async (req, res) => {
+  const q = (sql) => pool.query(sql).then((r) => r.rows)
+  const [[sales], [newOrders], low, [users]] = await Promise.all([
+    q(`SELECT COALESCE(SUM(total),0)::int AS v FROM orders WHERE status IN ${PAID}`),
+    q("SELECT COUNT(*)::int AS v FROM orders WHERE status='Dibayar'"),
+    q('SELECT id, title, stock FROM books WHERE stock < 5 ORDER BY stock'),
+    q("SELECT COUNT(*)::int AS v FROM users WHERE role='buyer'")])
+  res.json({ sales: sales.v, newOrders: newOrders.v, lowStock: low, users: users.v })
+})
+
+app.post('/api/admin/books', auth, admin, async (req, res) => {
+  const b = req.body
+  if (!validBook(b)) return fail(res, 400, 'Data buku tidak valid.')
+  const q = await pool.query('INSERT INTO books (title,author,category,price,stock) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (title) DO NOTHING RETURNING *',
+    [b.title.trim(), b.author.trim(), b.category.trim(), b.price, b.stock])
+  q.rows[0] ? res.status(201).json(q.rows[0]) : fail(res, 409, 'Judul sudah ada.')
+})
+app.put('/api/admin/books/:id', auth, admin, async (req, res) => {
+  const b = req.body
+  if (!validBook(b)) return fail(res, 400, 'Data buku tidak valid.')
+  const q = await pool.query('UPDATE books SET title=$1,author=$2,category=$3,price=$4,stock=$5 WHERE id=$6 RETURNING *',
+    [b.title.trim(), b.author.trim(), b.category.trim(), b.price, b.stock, Number(req.params.id)])
+  q.rows[0] ? res.json(q.rows[0]) : fail(res, 404, 'Buku tidak ditemukan.')
+})
+app.delete('/api/admin/books/:id', auth, admin, async (req, res) => {
+  try { await pool.query('DELETE FROM books WHERE id=$1', [Number(req.params.id)]); res.json({ ok: true }) }
+  catch (e) { if (e.code === '23503') return fail(res, 409, 'Buku sudah pernah dipesan, tidak bisa dihapus. Ubah stoknya menjadi 0.'); throw e }
+})
+
+app.get('/api/admin/orders', auth, admin, async (req, res) => res.json((await pool.query(
+  "SELECT o.id, 'BKK-' || o.id AS no, o.total, o.status, o.resi, o.recipient, o.created_at, u.email FROM orders o JOIN users u ON u.id=o.user_id ORDER BY o.id DESC")).rows))
+app.put('/api/admin/orders/:id', auth, admin, async (req, res) => {
+  const { status, resi } = req.body
+  if (!STATUSES.includes(status)) return fail(res, 400, 'Status tidak valid.')
+  const ok = await setStatus(Number(req.params.id), status, resi?.trim() || null)
+  ok ? res.json({ ok: true }) : fail(res, 409, 'Pesanan tidak ditemukan atau sudah dibatalkan.')
+})
+app.get('/api/admin/users', auth, admin, async (req, res) => res.json((await pool.query(
+  "SELECT id, name, email, role FROM users ORDER BY id")).rows))
 
 app.get('/api/books', async (req, res) => res.json((await pool.query('SELECT * FROM books ORDER BY id')).rows))
 
@@ -37,7 +101,7 @@ app.post('/api/login', limit, async (req, res) => {
 })
 
 app.get('/api/orders', auth, async (req, res) => res.json((await pool.query(
-  "SELECT id, 'BKK-' || id AS no, total, status FROM orders WHERE user_id=$1 ORDER BY id DESC", [req.user.id])).rows))
+  "SELECT id, 'BKK-' || id AS no, total, status, resi FROM orders WHERE user_id=$1 ORDER BY id DESC", [req.user.id])).rows))
 
 app.post('/api/orders', auth, async (req, res) => {
   const { recipient, phone, address, items } = req.body
@@ -94,7 +158,7 @@ app.post('/api/orders/:id/sync', auth, async (req, res) => {
   if (!o) return fail(res, 404, 'Pesanan tidak ditemukan.')
   const r = await midtrans(`https://api.sandbox.midtrans.com/v2/BKK-${o.id}/status`)
   const status = r.ok && statusOf(r.data.transaction_status)
-  if (status && status !== o.status) await pool.query('UPDATE orders SET status=$1 WHERE id=$2', [status, o.id])
+  if (status && status !== o.status) await setStatus(o.id, status)
   res.json({ status: status || o.status })
 })
 
@@ -104,7 +168,7 @@ app.post('/api/midtrans/notification', async (req, res) => {
   const expected = crypto.createHash('sha512').update(order_id + status_code + gross_amount + MIDTRANS_SERVER_KEY).digest('hex')
   if (signature_key !== expected) return fail(res, 403, 'Tanda tangan tidak valid.')
   const status = statusOf(transaction_status)
-  if (status) await pool.query('UPDATE orders SET status=$1 WHERE id=$2', [status, Number(order_id.replace('BKK-', ''))])
+  if (status) await setStatus(Number(order_id.replace('BKK-', '')), status)
   res.json({ ok: true })
 })
 
