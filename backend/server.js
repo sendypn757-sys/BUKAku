@@ -139,7 +139,10 @@ app.post('/api/login', limit, async (req, res) => {
 })
 
 app.get('/api/orders', auth, async (req, res) => res.json((await pool.query(
-  "SELECT id, 'BKK-' || id AS no, total, status, resi FROM orders WHERE user_id=$1 ORDER BY id DESC", [req.user.id])).rows))
+  `SELECT o.id, 'BKK-' || o.id AS no, o.total, o.status, o.resi, o.created_at,
+     COALESCE((SELECT json_agg(json_build_object('id', b.id, 'title', b.title, 'qty', oi.qty, 'price', oi.price))
+               FROM order_items oi JOIN books b ON b.id=oi.book_id WHERE oi.order_id=o.id), '[]') AS items
+   FROM orders o WHERE o.user_id=$1 ORDER BY o.id DESC`, [req.user.id])).rows))
 
 app.post('/api/orders', auth, async (req, res) => {
   const { recipient, phone, address, items } = req.body
