@@ -1,15 +1,21 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { books, rupiah } from './data'
+import Cover from './Cover'
 
 const categories = ['Semua', 'Novel', 'Teknologi', 'Kuliner', 'Anak']
 
 export default function Home({ add }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('Semua')
+  const [min, setMin] = useState('')
+  const [max, setMax] = useState('')
+  const [rating, setRating] = useState(0)
   const shown = books.filter((b) =>
     (category === 'Semua' || b.category === category) &&
-    b.title.toLowerCase().includes(query.toLowerCase()))
+    b.title.toLowerCase().includes(query.toLowerCase()) &&
+    (min === '' || b.price >= Number(min)) && (max === '' || b.price <= Number(max)) &&
+    (b.rating || 0) >= rating)
 
   return (
     <>
@@ -27,16 +33,25 @@ export default function Home({ add }) {
               className={`rounded-full border border-marun px-4 py-2 ${c === category ? 'bg-marun text-krem' : ''}`}>{c}</button>
           ))}
         </div>
+        <div className="flex flex-wrap gap-2 mb-4">
+          <input aria-label="Harga minimum" type="number" min="0" placeholder="Harga min" value={min} onChange={(e) => setMin(e.target.value)} className="field w-32" />
+          <input aria-label="Harga maksimum" type="number" min="0" placeholder="Harga maks" value={max} onChange={(e) => setMax(e.target.value)} className="field w-32" />
+          <select aria-label="Rating minimum" value={rating} onChange={(e) => setRating(Number(e.target.value))} className="field">
+            <option value={0}>Semua rating</option><option value={3}>★ 3 ke atas</option><option value={4}>★ 4 ke atas</option><option value={4.5}>★ 4,5 ke atas</option>
+          </select>
+        </div>
         <h2 className="text-xl mb-3">Buku unggulan</h2>
-        {shown.length === 0 && <p>Buku tidak ditemukan. Coba kata kunci lain.</p>}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {shown.length === 0 && <p>Buku tidak ditemukan. Coba kata kunci atau filter lain.</p>}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
           {shown.map((b) => (
             <article key={b.id} className="bg-white border border-emas/50 rounded-xl p-3 flex flex-col gap-1">
-              <div className="aspect-[2/3] rounded bg-tua text-krem grid place-items-center text-center p-2">{b.title}</div>
-              <h3 className="font-semibold"><Link to={`/buku/${b.id}`} className="underline">{b.title}</Link></h3>
+              <Link to={`/buku/${b.id}`} aria-label={b.title}><Cover title={b.title} small /></Link>
+              <h3 className="font-semibold mt-1"><Link to={`/buku/${b.id}`} className="underline">{b.title}</Link></h3>
               <p className="text-sm">{b.author}</p>
+              <p className="text-sm">{b.reviews ? `★ ${b.rating} (${b.reviews})` : 'Belum ada ulasan'}</p>
               <p className="font-bold text-marun mt-auto">{rupiah(b.price)}</p>
-              <button onClick={() => add(b.id)} className="bg-marun text-krem rounded-lg py-3">+ Keranjang</button>
+              <button onClick={() => add(b.id)} disabled={b.stock === 0} className="bg-marun text-krem rounded-lg py-3 disabled:opacity-50">
+                {b.stock === 0 ? 'Stok habis' : '+ Keranjang'}</button>
             </article>
           ))}
         </div>

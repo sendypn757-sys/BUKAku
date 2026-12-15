@@ -46,15 +46,3 @@ export function Orders() {
     </section>
   )
 }
-
-export function Profile({ user, logout }) {
-  if (!user) return <p className="p-4">Kamu belum masuk. <Link to="/masuk" className="underline">Masuk</Link></p>
-  return (
-    <section className="max-w-md mx-auto p-4 flex flex-col gap-3">
-      <h1 className="text-2xl">Profil</h1>
-      <p>{user.name}</p><p>{user.email}</p>
-      <Link to="/pesanan" className="underline">Riwayat pesanan</Link>
-      <button onClick={logout} className="btn">Keluar</button>
-    </section>
-  )
-}

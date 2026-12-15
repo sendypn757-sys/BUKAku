@@ -82,7 +82,45 @@ app.put('/api/admin/orders/:id', auth, admin, async (req, res) => {
 app.get('/api/admin/users', auth, admin, async (req, res) => res.json((await pool.query(
   "SELECT id, name, email, role FROM users ORDER BY id")).rows))
 
-app.get('/api/books', async (req, res) => res.json((await pool.query('SELECT * FROM books ORDER BY id')).rows))
+app.get('/api/books', async (req, res) => res.json((await pool.query(
+  `SELECT b.*, COALESCE(ROUND(AVG(r.rating),1),0)::float AS rating, COUNT(r.id)::int AS reviews
+   FROM books b LEFT JOIN reviews r ON r.book_id=b.id GROUP BY b.id ORDER BY b.id`)).rows))
+
+app.get('/api/books/:id/reviews', async (req, res) => res.json((await pool.query(
+  `SELECT r.rating, r.comment, r.created_at, u.name FROM reviews r JOIN users u ON u.id=r.user_id
+   WHERE r.book_id=$1 ORDER BY r.id DESC`, [Number(req.params.id)])).rows))
+
+// Hanya pembeli yang pesanannya sudah dibayar yang boleh memberi ulasan
+app.post('/api/books/:id/reviews', auth, async (req, res) => {
+  const { rating, comment = '' } = req.body
+  const bookId = Number(req.params.id)
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5 || comment.length > 500) return fail(res, 400, 'Rating 1-5, komentar maksimal 500 karakter.')
+  const bought = await pool.query(
+    `SELECT 1 FROM order_items oi JOIN orders o ON o.id=oi.order_id
+     WHERE o.user_id=$1 AND oi.book_id=$2 AND o.status IN ${PAID} LIMIT 1`, [req.user.id, bookId])
+  if (!bought.rows[0]) return fail(res, 403, 'Ulasan hanya untuk buku yang sudah kamu beli dan bayar.')
+  await pool.query(
+    `INSERT INTO reviews (user_id, book_id, rating, comment) VALUES ($1,$2,$3,$4)
+     ON CONFLICT (user_id, book_id) DO UPDATE SET rating=$3, comment=$4`, [req.user.id, bookId, rating, comment.trim()])
+  res.status(201).json({ ok: true })
+})
+
+app.get('/api/me', auth, async (req, res) => res.json((await pool.query(
+  'SELECT name, email, phone, address FROM users WHERE id=$1', [req.user.id])).rows[0]))
+app.put('/api/me', auth, async (req, res) => {
+  const { name, phone = '', address = '' } = req.body
+  if (!name?.trim()) return fail(res, 400, 'Nama wajib diisi.')
+  await pool.query('UPDATE users SET name=$1, phone=$2, address=$3 WHERE id=$4', [name.trim(), phone.trim(), address.trim(), req.user.id])
+  res.json({ name: name.trim() })
+})
+app.put('/api/me/password', auth, limit, async (req, res) => {
+  const { oldPassword = '', newPassword = '' } = req.body
+  if (newPassword.length < 8) return fail(res, 400, 'Kata sandi baru minimal 8 karakter.')
+  const u = (await pool.query('SELECT password_hash FROM users WHERE id=$1', [req.user.id])).rows[0]
+  if (!(await bcrypt.compare(oldPassword, u.password_hash))) return fail(res, 401, 'Kata sandi lama salah.')
+  await pool.query('UPDATE users SET password_hash=$1 WHERE id=$2', [await bcrypt.hash(newPassword, 10), req.user.id])
+  res.json({ ok: true })
+})
 
 app.post('/api/register', limit, async (req, res) => {
   const { name, email, password } = req.body

@@ -6,7 +6,8 @@ import Detail from './Detail'
 import Checkout from './Checkout'
 import Auth from './Auth'
 import Admin from './Admin'
-import { Orders, Profile } from './Account'
+import { Orders } from './Account'
+import Profile from './Profile'
 
 export default function App() {
   const [cart, setCart] = useState(() => JSON.parse(localStorage.getItem('cart') || '{}'))
@@ -31,17 +32,21 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home add={(id) => change(id, 1)} />} />
           <Route path="/keranjang" element={<Cart cart={cart} change={change} />} />
-          <Route path="/buku/:id" element={<Detail add={(id) => change(id, 1)} />} />
+          <Route path="/buku/:id" element={<Detail add={(id) => change(id, 1)} user={user} />} />
           <Route path="/checkout" element={<Checkout cart={cart} clear={() => setCart({})} />} />
           <Route path="/admin" element={<Admin user={user} />} />
           <Route path="/masuk" element={<Auth login={login} />} />
           <Route path="/pesanan" element={<Orders />} />
-          <Route path="/profil" element={<Profile user={user} logout={() => login(null)} />} />
+          <Route path="/profil" element={<Profile user={user} logout={() => login(null)} update={(p) => login({ ...user, ...p })} />} />
         </Routes>
       </main>
-      <footer className="bg-cokelat text-krem p-6 text-sm">
-        <p>Cara belanja: pilih buku, masukkan keranjang, bayar, lalu tunggu dikirim.</p>
-        <p className="mt-2">© 2026 BUKAku</p>
+      <footer className="bg-cokelat text-krem p-6 text-sm border-t-4 border-emas">
+        <div className="max-w-6xl mx-auto grid sm:grid-cols-3 gap-4">
+          <div><p className="font-semibold">BUKAku</p><p>Toko buku online (proyek UAS Multimedia).</p></div>
+          <div><p className="font-semibold">Cara belanja</p><ol className="list-decimal ml-5"><li>Pilih buku</li><li>Masukkan keranjang</li><li>Bayar</li><li>Buku dikirim</li></ol></div>
+          <div><p className="font-semibold">Pembayaran</p><p>QRIS, e-wallet, dan virtual account lewat Midtrans (mode uji).</p></div>
+        </div>
+        <p className="mt-4 text-center">© 2026 BUKAku</p>
       </footer>
     </div>
   )
