@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@theme { --color-marun:#7A2E35; --color-tua:#541E24; --color-emas:#D9A441; --color-krem:#FBF6EC; --color-cokelat:#2B1D1A; }
+body { background: var(--color-krem); color: var(--color-cokelat); }
+h1, h2 { font-family: Merriweather, Georgia, serif; font-weight: 700; }
+.field { background:#fff; border:1px solid #888; border-radius:8px; padding:12px; }
+.btn { background:var(--color-marun); color:var(--color-krem); border-radius:8px; padding:12px; }
