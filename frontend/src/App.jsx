@@ -10,11 +10,18 @@ import Auth from './Auth'
 import Admin from './Admin'
 import { Orders } from './Account'
 import Profile from './Profile'
+import { api } from './api'
+import { books } from './data'
 
 export default function App() {
   const [cart, setCart] = useState(() => JSON.parse(localStorage.getItem('cart') || '{}'))
   const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user') || 'null'))
+  const [, refresh] = useState(0)
   const { pathname } = useLocation()
+  // Buku dimuat dari server setelah halaman tampil; jika gagal, data contoh dipakai
+  useEffect(() => {
+    api('/books').then((list) => { if (Array.isArray(list) && list.length) { books.splice(0, books.length, ...list); refresh((n) => n + 1) } }).catch(() => {})
+  }, [])
   useEffect(() => localStorage.setItem('cart', JSON.stringify(cart)), [cart])
   useEffect(() => window.scrollTo(0, 0), [pathname])
   const login = (u) => { localStorage.setItem('user', JSON.stringify(u)); setUser(u) }
