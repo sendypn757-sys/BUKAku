@@ -22,8 +22,8 @@ export default function App() {
   useEffect(() => {
     api('/books').then((list) => { if (Array.isArray(list) && list.length) { books.splice(0, books.length, ...list); refresh((n) => n + 1) } }).catch(() => {})
   }, [])
-  useEffect(() => localStorage.setItem('cart', JSON.stringify(cart)), [cart])
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => { localStorage.setItem('cart', JSON.stringify(cart)) }, [cart])
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   const login = (u) => { localStorage.setItem('user', JSON.stringify(u)); setUser(u) }
   const change = (id, d) => setCart((c) => ({ ...c, [id]: Math.max(0, (c[id] || 0) + d) }))
   const count = Object.values(cart).reduce((a, b) => a + b, 0)

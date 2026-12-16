@@ -12,7 +12,7 @@ export default function Home({ add, catalog }) {
   const [min, setMin] = useState('')
   const [max, setMax] = useState('')
   const [rating, setRating] = useState(0)
-  useEffect(() => setQuery(params.get('q') || ''), [params])
+  useEffect(() => { setQuery(params.get('q') || '') }, [params])
   const shown = books.filter((b) => {
     const text = `${b.title} ${b.author} ${b.category}`.toLowerCase()
     return (category === 'Semua' || b.category === category) && text.includes(query.toLowerCase()) &&
