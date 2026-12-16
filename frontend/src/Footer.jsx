@@ -10,7 +10,7 @@ export default function Footer() {
         <div><p className="font-semibold mb-2">Cara Belanja</p><ol className="list-decimal ml-5"><li>Pilih buku</li><li>Tambahkan ke keranjang</li><li>Selesaikan pembayaran</li><li>Buku dikirim ke rumah</li></ol></div>
         <div><p className="font-semibold mb-2">Pembayaran</p><ul className="list-disc ml-5"><li>QRIS dan e-wallet</li><li>Virtual account bank</li><li>Mode uji (Midtrans sandbox)</li></ul></div>
       </div>
-      <p className="border-t border-krem/20 py-4 text-center">© 2026 BUKAku. Data buku hanya contoh simulasi.</p>
+      <p className="border-t border-krem/20 py-4 text-center">© 2026 BUKAku. Data buku dan sampul dari Open Library (openlibrary.org); harga dan stok hanya simulasi.</p>
     </footer>
   )
 }

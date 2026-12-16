@@ -17,7 +17,7 @@ export default function Cart({ cart, change }) {
           <div className="card divide-y divide-emas/30">
             {items.map((b) => (
               <div key={b.id} className="p-4 flex flex-wrap items-center gap-4">
-                <Cover title={b.title} w="w-16" />
+                <Cover title={b.title} src={b.cover_url} w="w-16" />
                 <div className="flex-1 min-w-40"><p className="font-semibold">{b.title}</p><p className="text-sm">{b.category} · {b.author}</p><p className="text-sm text-marun">{rupiah(b.price)}</p></div>
                 <div className="flex items-center border border-emas/60 rounded-lg" role="group" aria-label={`Jumlah ${b.title}`}>
                   <button aria-label="Kurangi" onClick={() => change(b.id, -1)} className="w-11 h-11">−</button>

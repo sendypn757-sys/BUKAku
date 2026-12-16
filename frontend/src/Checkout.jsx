@@ -49,7 +49,7 @@ export default function Checkout({ cart, clear }) {
         <aside className="card p-5 flex flex-col gap-2">
           <h2 className="text-xl mb-2">Ringkasan Pesanan</h2>
           {items.map((b) => (
-            <div key={b.id} className="flex items-center gap-3"><Cover title="" w="w-9" /><div className="flex-1"><p className="font-medium">{b.title}</p><p className="text-sm">{cart[b.id]}x</p></div><p>{rupiah(b.price * cart[b.id])}</p></div>))}
+            <div key={b.id} className="flex items-center gap-3"><Cover title={b.title} src={b.cover_url} w="w-9" mini /><div className="flex-1"><p className="font-medium">{b.title}</p><p className="text-sm">{cart[b.id]}x</p></div><p>{rupiah(b.price * cart[b.id])}</p></div>))}
           <div className="flex justify-between border-t pt-2 mt-2"><span>Subtotal</span><span>{rupiah(subtotal)}</span></div>
           <div className="flex justify-between"><span>Ongkir</span><span>{rupiah(15000)}</span></div>
           <div className="flex justify-between font-bold text-lg border-t pt-2"><span>Total Pembayaran</span><span className="text-marun">{rupiah(subtotal + 15000)}</span></div>

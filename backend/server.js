@@ -39,7 +39,8 @@ const admin = async (req, res, next) => {
   next()
 }
 const validBook = (b) => b.title?.trim() && b.author?.trim() && b.category?.trim() &&
-  Number.isInteger(b.price) && b.price >= 0 && Number.isInteger(b.stock) && b.stock >= 0
+  Number.isInteger(b.price) && b.price >= 0 && Number.isInteger(b.stock) && b.stock >= 0 &&
+  (!b.cover_url || /^https:\/\//.test(b.cover_url.trim()))
 const PAID = "('Dibayar','Dikemas','Dikirim','Selesai')"
 
 app.get('/api/admin/stats', auth, admin, async (req, res) => {
@@ -55,15 +56,15 @@ app.get('/api/admin/stats', auth, admin, async (req, res) => {
 app.post('/api/admin/books', auth, admin, async (req, res) => {
   const b = req.body
   if (!validBook(b)) return fail(res, 400, 'Data buku tidak valid.')
-  const q = await pool.query('INSERT INTO books (title,author,category,price,stock) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (title) DO NOTHING RETURNING *',
-    [b.title.trim(), b.author.trim(), b.category.trim(), b.price, b.stock])
+  const q = await pool.query('INSERT INTO books (title,author,category,price,stock,cover_url) VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (title) DO NOTHING RETURNING *',
+    [b.title.trim(), b.author.trim(), b.category.trim(), b.price, b.stock, b.cover_url?.trim() || null])
   q.rows[0] ? res.status(201).json(q.rows[0]) : fail(res, 409, 'Judul sudah ada.')
 })
 app.put('/api/admin/books/:id', auth, admin, async (req, res) => {
   const b = req.body
   if (!validBook(b)) return fail(res, 400, 'Data buku tidak valid.')
-  const q = await pool.query('UPDATE books SET title=$1,author=$2,category=$3,price=$4,stock=$5 WHERE id=$6 RETURNING *',
-    [b.title.trim(), b.author.trim(), b.category.trim(), b.price, b.stock, Number(req.params.id)])
+  const q = await pool.query('UPDATE books SET title=$1,author=$2,category=$3,price=$4,stock=$5,cover_url=$6 WHERE id=$7 RETURNING *',
+    [b.title.trim(), b.author.trim(), b.category.trim(), b.price, b.stock, b.cover_url?.trim() || null, Number(req.params.id)])
   q.rows[0] ? res.json(q.rows[0]) : fail(res, 404, 'Buku tidak ditemukan.')
 })
 app.delete('/api/admin/books/:id', auth, admin, async (req, res) => {

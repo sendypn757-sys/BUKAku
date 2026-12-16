@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import Header from './Header'
 import Footer from './Footer'
 import Home from './Home'
+import Kategori from './Kategori'
 import Cart from './Cart'
 import Detail from './Detail'
 import Checkout from './Checkout'
@@ -35,7 +36,7 @@ export default function App() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home add={change} />} />
-          <Route path="/kategori" element={<Home add={change} catalog />} />
+          <Route path="/kategori" element={<Kategori add={change} />} />
           <Route path="/buku/:id" element={<Detail add={change} user={user} />} />
           <Route path="/keranjang" element={<Cart cart={cart} change={change} />} />
           <Route path="/checkout" element={<Checkout cart={cart} clear={() => setCart({})} />} />

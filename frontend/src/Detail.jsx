@@ -27,7 +27,7 @@ export default function Detail({ add, user }) {
     <section className="max-w-6xl mx-auto p-4">
       <nav aria-label="Jejak halaman" className="text-sm mb-4"><Link to="/" className="text-marun">Beranda</Link> › <Link to="/kategori" className="text-marun">Kategori</Link> › {book.category} › {book.title}</nav>
       <div className="grid md:grid-cols-[240px_1fr] gap-8">
-        <Cover title={book.title} w="w-48" />
+        <Cover title={book.title} src={book.cover_url?.replace('-M.', '-L.')} w="w-48" />
         <div className="flex flex-col gap-3">
           <span className="self-start bg-marun text-krem text-xs font-semibold rounded px-2 py-1 uppercase">{book.category}</span>
           <h1 className="text-3xl">{book.title}</h1>

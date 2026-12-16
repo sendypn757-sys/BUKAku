@@ -52,7 +52,7 @@ function Dashboard() {
   )
 }
 
-const empty = { title: '', author: '', category: '', price: '', stock: '' }
+const empty = { title: '', author: '', category: '', price: '', stock: '', cover_url: '' }
 function Books() {
   const [books, error, load, setError] = useLoad('/books')
   const [form, setForm] = useState(empty)
@@ -80,6 +80,7 @@ function Books() {
         <input required placeholder="Kategori" value={form.category} onChange={set('category')} className="field" />
         <input required type="number" min="0" placeholder="Harga" value={form.price} onChange={set('price')} className="field" />
         <input required type="number" min="0" placeholder="Stok" value={form.stock} onChange={set('stock')} className="field" />
+        <input type="url" placeholder="URL sampul (https://..., opsional)" value={form.cover_url} onChange={set('cover_url')} className="field sm:col-span-2" />
         <button className="btn">{editing ? 'Simpan perubahan' : 'Tambah buku'}</button>
       </form>
       <table className="w-full text-left bg-white rounded-xl">
@@ -88,7 +89,7 @@ function Books() {
           <tr key={b.id} className="border-t">
             <td className="p-2">{b.title}</td><td>{b.category}</td><td>{rupiah(b.price)}</td><td>{b.stock}</td>
             <td className="whitespace-nowrap">
-              <button className="underline p-2" onClick={() => { setEditing(b.id); setForm({ title: b.title, author: b.author, category: b.category, price: b.price, stock: b.stock }) }}>Ubah</button>
+              <button className="underline p-2" onClick={() => { setEditing(b.id); setForm({ title: b.title, author: b.author, category: b.category, price: b.price, stock: b.stock, cover_url: b.cover_url || '' }) }}>Ubah</button>
               <button className="underline p-2 text-red-700" onClick={() => remove(b)}>Hapus</button>
             </td>
           </tr>))}</tbody>

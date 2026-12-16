@@ -1,0 +1,252 @@
+[
+ {
+  "title": "Laskar Pelangi",
+  "author": "Andrea Hirata",
+  "category": "Novel"
+ },
+ {
+  "title": "Bumi Manusia",
+  "author": "Pramoedya Ananta Toer",
+  "category": "Novel"
+ },
+ {
+  "title": "Cantik Itu Luka",
+  "author": "Eka Kurniawan",
+  "category": "Novel"
+ },
+ {
+  "title": "Negeri 5 Menara",
+  "author": "Ahmad Fuadi",
+  "category": "Novel"
+ },
+ {
+  "title": "Ronggeng Dukuh Paruk",
+  "author": "Ahmad Tohari",
+  "category": "Novel"
+ },
+ {
+  "title": "Pulang",
+  "author": "Leila S. Chudori",
+  "category": "Novel"
+ },
+ {
+  "title": "Dilan 1990",
+  "author": "Pidi Baiq",
+  "category": "Novel"
+ },
+ {
+  "title": "Perahu Kertas",
+  "author": "Dee Lestari",
+  "category": "Novel"
+ },
+ {
+  "title": "Ayat-Ayat Cinta",
+  "author": "Habiburrahman El Shirazy",
+  "category": "Novel"
+ },
+ {
+  "title": "Sang Pemimpi",
+  "author": "Andrea Hirata",
+  "category": "Novel"
+ },
+ {
+  "title": "Ayah",
+  "author": "Andrea Hirata",
+  "category": "Novel"
+ },
+ {
+  "title": "Supernova: Ksatria, Puteri, dan Bintang Jatuh",
+  "author": "Dee Lestari",
+  "category": "Novel"
+ },
+ {
+  "title": "Animal Farm",
+  "author": "George Orwell",
+  "category": "Novel"
+ },
+ {
+  "title": "1984",
+  "author": "George Orwell",
+  "category": "Novel"
+ },
+ {
+  "title": "The Great Gatsby",
+  "author": "F. Scott Fitzgerald",
+  "category": "Novel"
+ },
+ {
+  "title": "To Kill a Mockingbird",
+  "author": "Harper Lee",
+  "category": "Novel"
+ },
+ {
+  "title": "Pride and Prejudice",
+  "author": "Jane Austen",
+  "category": "Novel"
+ },
+ {
+  "title": "The Little Prince",
+  "author": "Antoine de Saint-Exupéry",
+  "category": "Novel"
+ },
+ {
+  "title": "The Alchemist",
+  "author": "Paulo Coelho",
+  "category": "Novel"
+ },
+ {
+  "title": "Harry Potter and the Philosopher's Stone",
+  "author": "J. K. Rowling",
+  "category": "Novel"
+ },
+ {
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "category": "Teknologi"
+ },
+ {
+  "title": "The Pragmatic Programmer",
+  "author": "Andrew Hunt",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Introduction to Algorithms",
+  "author": "Thomas H. Cormen",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Design Patterns",
+  "author": "Erich Gamma",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Eloquent JavaScript",
+  "author": "Marijn Haverbeke",
+  "category": "Teknologi"
+ },
+ {
+  "title": "You Don't Know JS",
+  "author": "Kyle Simpson",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Don't Make Me Think",
+  "author": "Steve Krug",
+  "category": "Teknologi"
+ },
+ {
+  "title": "The Design of Everyday Things",
+  "author": "Don Norman",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Refactoring",
+  "author": "Martin Fowler",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Code Complete",
+  "author": "Steve McConnell",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Salt, Fat, Acid, Heat",
+  "author": "Samin Nosrat",
+  "category": "Kuliner"
+ },
+ {
+  "title": "Kitchen Confidential",
+  "author": "Anthony Bourdain",
+  "category": "Kuliner"
+ },
+ {
+  "title": "Mastering the Art of French Cooking",
+  "author": "Julia Child",
+  "category": "Kuliner"
+ },
+ {
+  "title": "Joy of Cooking",
+  "author": "Irma S. Rombauer",
+  "category": "Kuliner"
+ },
+ {
+  "title": "Cooked",
+  "author": "Michael Pollan",
+  "category": "Kuliner"
+ },
+ {
+  "title": "The Very Hungry Caterpillar",
+  "author": "Eric Carle",
+  "category": "Anak"
+ },
+ {
+  "title": "Where the Wild Things Are",
+  "author": "Maurice Sendak",
+  "category": "Anak"
+ },
+ {
+  "title": "Charlotte's Web",
+  "author": "E. B. White",
+  "category": "Anak"
+ },
+ {
+  "title": "Matilda",
+  "author": "Roald Dahl",
+  "category": "Anak"
+ },
+ {
+  "title": "The Gruffalo",
+  "author": "Julia Donaldson",
+  "category": "Anak"
+ },
+ {
+  "title": "Atomic Habits",
+  "author": "James Clear",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "Filosofi Teras",
+  "author": "Henry Manampiring",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "The Subtle Art of Not Giving a F*ck",
+  "author": "Mark Manson",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "Rich Dad Poor Dad",
+  "author": "Robert T. Kiyosaki",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "How to Win Friends and Influence People",
+  "author": "Dale Carnegie",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "Deep Work",
+  "author": "Cal Newport",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "The 7 Habits of Highly Effective People",
+  "author": "Stephen R. Covey",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "Mindset",
+  "author": "Carol S. Dweck",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "Sapiens",
+  "author": "Yuval Noah Harari",
+  "category": "Sejarah"
+ },
+ {
+  "title": "Guns, Germs, and Steel",
+  "author": "Jared Diamond",
+  "category": "Sejarah"
+ }
+]
