@@ -11,7 +11,7 @@ export default function Header({ count, user }) {
     <header className="bg-white border-b border-cokelat/15">
       <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2">
-          <img src="/logo.png" alt="" className="w-11 h-11 rounded-lg" />
+          <img src="/logo.png" alt="" className="h-9 w-auto" />
           <span className="leading-tight">
             <span className="block font-bold text-xl text-marun serif">BUKA<span className="text-emas">ku</span></span>
             <span className="block text-xs">Toko Buku Online</span>

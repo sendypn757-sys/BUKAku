@@ -27,7 +27,7 @@ export default function Auth({ login }) {
       <main className="bg-white p-6 md:p-8 flex flex-col">
         <Link to="/" className="self-end text-marun underline py-2">← Kembali ke Beranda</Link>
         <form onSubmit={submit} className="w-full max-w-sm m-auto flex flex-col gap-3 py-6">
-          <Link to="/" className="md:hidden self-center flex items-center gap-2 mb-2"><img src="/logo.png" alt="" className="w-12 h-12 rounded-lg" /><span className="text-2xl font-bold text-marun serif">BUKA<span className="text-emas">ku</span></span></Link>
+          <Link to="/" className="md:hidden self-center flex items-center gap-2 mb-2"><img src="/logo.png" alt="" className="h-10 w-auto" /><span className="text-2xl font-bold text-marun serif">BUKA<span className="text-emas">ku</span></span></Link>
           <h1 className="text-2xl text-center">{isNew ? 'Daftar Akun' : 'Masuk ke Akun'}</h1>
           <p className="text-center mb-2">{isNew ? 'Isi data di bawah ini untuk membuat akun Anda' : 'Silakan masukkan email dan kata sandi Anda'}</p>
           {isNew && <label>Nama Lengkap<input name="name" required placeholder="Nama lengkap Anda" className={field} /></label>}
