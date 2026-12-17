@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { books } from './data'
+import { books, catColor } from './data'
 import BookCard from './BookCard'
-import { DESC } from './Home'
+import { Banner, DESC } from './Home'
 
 const SORTS = { populer: 'Terpopuler', murah: 'Harga terendah', mahal: 'Harga tertinggi', baru: 'Terbaru' }
 
@@ -24,13 +24,7 @@ export default function Kategori({ add }) {
 
   return (
     <>
-      <section className="bg-gradient-to-r from-marun to-tua text-krem relative overflow-hidden">
-        <span aria-hidden="true" className="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-emas/20" />
-        <div className="max-w-6xl mx-auto px-4 py-10 relative">
-          <h1 className="text-3xl md:text-4xl">Jelajahi <span className="text-emas">Kategori Buku</span></h1>
-          <p className="mt-2">Temukan koleksi buku terbaik untuk menemani perjalanan membacamu.</p>
-        </div>
-      </section>
+      <Banner src="/img/banner-kategori.webp" ratio="sm:aspect-[4/1]" title="Jelajahi Kategori Buku" text="Temukan banyak buku terbaik untuk menemani perjalanan membacamu." />
       <div className="bg-white border-b border-emas/40">
         <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2">
           {['Semua', ...cats].map((c) => (
@@ -47,8 +41,7 @@ export default function Kategori({ add }) {
       <div className="max-w-6xl mx-auto p-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-2">
           {cats.map((c) => (
-            <button key={c} onClick={() => choose(c)} className={`card relative overflow-hidden text-left p-4 ${c === cat ? 'border-marun border-2' : ''}`}>
-              <span aria-hidden="true" className="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-emas/40" />
+            <button key={c} onClick={() => choose(c)} style={{ borderTopColor: catColor(c) }} className={`card border-t-4 text-left p-4 hover:shadow-md ${c === cat ? 'ring-2 ring-marun' : ''}`}>
               <span className="block font-semibold text-lg">{c}</span>
               <span className="block text-sm">{books.filter((b) => b.category === c).length} judul</span>
               <span className="block text-sm">{DESC[c] || 'Koleksi pilihan'}</span>

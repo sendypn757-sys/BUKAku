@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from './api'
 import { books, rupiah } from './data'
 import Cover from './Cover'
+import { StarIcon, Stars } from './Icons'
 
 export default function Detail({ add, user }) {
   const id = Number(useParams().id)
@@ -32,8 +33,8 @@ export default function Detail({ add, user }) {
           <span className="self-start bg-marun text-krem text-xs font-semibold rounded px-2 py-1 uppercase">{book.category}</span>
           <h1 className="text-3xl">{book.title}</h1>
           <p>Oleh {book.author}</p>
-          <p className="text-marun font-medium">{avg ? `★ ${avg} (${reviews.length} ulasan)` : 'Belum ada ulasan'}</p>
-          <div className="bg-emas/15 border border-emas/50 rounded-xl p-4">
+          <p className="flex items-center gap-1">{avg ? <><StarIcon className="text-emas" />{avg} ({reviews.length} ulasan)</> : 'Belum ada ulasan'}</p>
+          <div className="card p-4">
             <p className="text-3xl font-bold text-marun">{rupiah(book.price)}</p>
             <p className="mt-1 text-sm">{out ? 'Stok habis' : `Stok tersedia (${book.stock} eksemplar)`}</p>
           </div>
@@ -47,13 +48,13 @@ export default function Detail({ add, user }) {
             <button onClick={() => add(book.id, qty)} disabled={out} className="btn disabled:opacity-50">Tambah ke Keranjang</button>
             <button onClick={() => { add(book.id, qty); go('/keranjang') }} disabled={out} className="btn-emas disabled:opacity-50">Beli Sekarang</button>
           </div>
-          <p className="text-sm">✓ 100% Original · ✓ Pengiriman aman</p>
+          <p className="text-sm">Buku dikirim dalam kondisi baru.</p>
           <dl className="card p-4 grid grid-cols-2 gap-2 text-sm max-w-md"><dt className="font-semibold">Penulis</dt><dd>{book.author}</dd><dt className="font-semibold">Kategori</dt><dd>{book.category}</dd></dl>
         </div>
       </div>
       <h2 className="text-xl mt-10 mb-3">Ulasan</h2>
       {!reviews.length && <p className="mb-3">Belum ada ulasan.</p>}
-      {reviews.map((r, i) => <article key={i} className="card p-3 mb-2"><p className="font-semibold">{r.name} · <span className="text-marun">{'★'.repeat(r.rating)}</span></p><p>{r.comment}</p></article>)}
+      {reviews.map((r, i) => <article key={i} className="card p-3 mb-2"><p className="font-semibold">{r.name} · <Stars value={r.rating} /></p><p>{r.comment}</p></article>)}
       {user ? (
         <form onSubmit={submit} className="card p-4 flex flex-col gap-2 mt-3 max-w-lg">
           <label htmlFor="rt" className="font-semibold">Tulis ulasan</label>

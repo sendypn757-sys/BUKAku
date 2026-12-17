@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@theme { --color-marun:#7A2E35; --color-tua:#541E24; --color-emas:#D9A441; --color-krem:#FBF6EC; --color-cokelat:#2B1D1A; }
+@theme { --color-marun:#7A2E35; --color-tua:#5C2328; --color-emas:#D9A441; --color-krem:#FBF6EC; --color-cokelat:#2B1D1A; }
 body { background: var(--color-krem); color: var(--color-cokelat); font-family: Inter, system-ui, sans-serif; }
 .serif { font-family: Merriweather, Georgia, serif; }
 .card { background:#fff; border:1px solid rgb(217 164 65 / .4); border-radius:12px; }

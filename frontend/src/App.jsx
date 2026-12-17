@@ -11,6 +11,7 @@ import Auth from './Auth'
 import Admin from './Admin'
 import { Orders } from './Account'
 import Profile from './Profile'
+import Tentang from './Tentang'
 import { api } from './api'
 import { books } from './data'
 
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/" element={<Home add={change} />} />
           <Route path="/kategori" element={<Kategori add={change} />} />
           <Route path="/buku/:id" element={<Detail add={change} user={user} />} />
+          <Route path="/tentang" element={<Tentang />} />
           <Route path="/keranjang" element={<Cart cart={cart} change={change} />} />
           <Route path="/checkout" element={<Checkout cart={cart} clear={() => setCart({})} />} />
           <Route path="/pesanan" element={<Orders add={change} />} />
