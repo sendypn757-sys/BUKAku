@@ -1,16 +1,17 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { books, catColor } from './data'
 import BookCard from './BookCard'
+import Reveal from './Reveal'
 
 export const DESC = { Novel: 'Fiksi, romance, misteri', Teknologi: 'Pemrograman, desain, IT', Kuliner: 'Resep dan masakan Nusantara', Anak: 'Dongeng dan cerita bergambar', 'Pengembangan Diri': 'Kebiasaan, fokus, keuangan', Sejarah: 'Sejarah dan pengetahuan umum' }
 
 // Banner dengan teks yang sudah ada di gambar; teks untuk pembaca layar ada di judul tersembunyi
 export function Banner({ src, ratio, title, text }) {
   return (
-    <div className={`bg-tua h-44 sm:h-auto ${ratio}`}>
+    <div className={`bg-tua overflow-hidden h-44 sm:h-auto ${ratio}`}>
       <h1 className="sr-only">{title}</h1>
       <p className="sr-only">{text}</p>
-      <img src={src} alt="" className="w-full h-full object-cover" fetchPriority="high" />
+      <img src={src} alt="" className="w-full h-full object-cover banner-zoom" fetchpriority="high" />
     </div>
   )
 }
@@ -39,20 +40,26 @@ export default function Home({ add }) {
         <Link to="/kategori" className="btn-emas shadow-lg">Jelajahi Koleksi →</Link>
       </div>
       <div className="max-w-6xl mx-auto p-4">
-        <h2 className="text-xl mt-6 mb-3">Kategori</h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-          {cats.map((c) => (
-            <Link key={c} to={`/kategori?k=${encodeURIComponent(c)}`} style={{ borderTopColor: catColor(c) }} className="card border-t-4 p-3 hover:shadow-md">
-              <span className="block font-semibold">{c}</span>
-              <span className="text-sm">{books.filter((b) => b.category === c).length} judul</span>
-            </Link>))}
-        </div>
-        <div className="flex items-end justify-between mt-8 mb-3"><h2 className="text-xl">Buku dengan rating tertinggi</h2><Link to="/kategori" className="text-marun underline">Lihat semua</Link></div>
-        <div className="flex gap-3 overflow-x-auto pb-3">
-          {featured.map((b) => <div key={b.id} className="w-44 shrink-0"><BookCard book={b} add={add} /></div>)}
-        </div>
-        <h2 className="text-xl mt-6 mb-3">Baru ditambahkan</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">{newest.map((b) => <BookCard key={b.id} book={b} add={add} />)}</div>
+        <Reveal>
+          <h2 className="text-xl mt-6 mb-3">Kategori</h2>
+          <div className="stagger grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+            {cats.map((c) => (
+              <Link key={c} to={`/kategori?k=${encodeURIComponent(c)}`} style={{ borderTopColor: catColor(c) }} className="card border-t-4 p-3 transition duration-200 hover:-translate-y-1 hover:shadow-md">
+                <span className="block font-semibold">{c}</span>
+                <span className="text-sm">{books.filter((b) => b.category === c).length} judul</span>
+              </Link>))}
+          </div>
+        </Reveal>
+        <Reveal>
+          <div className="flex items-end justify-between mt-8 mb-3"><h2 className="text-xl">Buku dengan rating tertinggi</h2><Link to="/kategori" className="text-marun underline">Lihat semua</Link></div>
+          <div className="stagger flex gap-3 overflow-x-auto pb-3">
+            {featured.map((b) => <div key={b.id} className="w-44 shrink-0"><BookCard book={b} add={add} /></div>)}
+          </div>
+        </Reveal>
+        <Reveal>
+          <h2 className="text-xl mt-6 mb-3">Baru ditambahkan</h2>
+          <div className="stagger grid grid-cols-2 md:grid-cols-4 gap-3">{newest.map((b) => <BookCard key={b.id} book={b} add={add} />)}</div>
+        </Reveal>
       </div>
     </>
   )

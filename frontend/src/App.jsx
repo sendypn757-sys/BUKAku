@@ -28,26 +28,34 @@ export default function App() {
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   const login = (u) => { localStorage.setItem('user', JSON.stringify(u)); setUser(u) }
   const change = (id, d) => setCart((c) => ({ ...c, [id]: Math.max(0, (c[id] || 0) + d) }))
+  const [toast, setToast] = useState(null)
+  useEffect(() => {
+    if (!toast) return
+    const t = setTimeout(() => setToast(null), 1800)
+    return () => clearTimeout(t)
+  }, [toast])
+  const addBook = (id, q = 1) => { change(id, q); if (q > 0) setToast({ id: Date.now(), msg: 'Ditambahkan ke keranjang' }) }
   const count = Object.values(cart).reduce((a, b) => a + b, 0)
 
   if (pathname === '/masuk') return <Auth login={login} />
   return (
     <div className="min-h-screen flex flex-col">
       <Header count={count} user={user} />
-      <main className="flex-1">
+      <main key={pathname} className="flex-1 page-enter">
         <Routes>
-          <Route path="/" element={<Home add={change} />} />
-          <Route path="/kategori" element={<Kategori add={change} />} />
-          <Route path="/buku/:id" element={<Detail add={change} user={user} />} />
+          <Route path="/" element={<Home add={addBook} />} />
+          <Route path="/kategori" element={<Kategori add={addBook} />} />
+          <Route path="/buku/:id" element={<Detail add={addBook} user={user} />} />
           <Route path="/tentang" element={<Tentang />} />
           <Route path="/keranjang" element={<Cart cart={cart} change={change} />} />
           <Route path="/checkout" element={<Checkout cart={cart} clear={() => setCart({})} />} />
-          <Route path="/pesanan" element={<Orders add={change} />} />
+          <Route path="/pesanan" element={<Orders add={addBook} />} />
           <Route path="/profil" element={<Profile user={user} logout={() => login(null)} update={(p) => login({ ...user, ...p })} />} />
           <Route path="/admin" element={<Admin user={user} />} />
         </Routes>
       </main>
       <Footer />
+      {toast && <div key={toast.id} role="status" className="toast">{toast.msg}</div>}
     </div>
   )
 }

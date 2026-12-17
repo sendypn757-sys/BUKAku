@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Reveal from './Reveal'
 
 // Cerita toko ini fiktif. Silakan ubah nama, tahun, dan detailnya sesuai selera kelompok.
 const PERJALANAN = [
@@ -35,7 +36,7 @@ export default function Tentang() {
         </div>
       </div>
 
-      <h2 className="text-xl mt-12 mb-4">Perjalanan kami</h2>
+      <Reveal><h2 className="text-xl mt-12 mb-4">Perjalanan kami</h2>
       <ol className="border-l-2 border-marun/40 ml-2 flex flex-col gap-6 max-w-3xl">
         {PERJALANAN.map(([tahun, judul, isi]) => (
           <li key={tahun} className="pl-5 relative">
@@ -45,14 +46,14 @@ export default function Tentang() {
             <p>{isi}</p>
           </li>
         ))}
-      </ol>
+      </ol></Reveal>
 
-      <h2 className="text-xl mt-12 mb-3">Yang kami pegang</h2>
+      <Reveal><h2 className="text-xl mt-12 mb-3">Yang kami pegang</h2>
       <div className="grid md:grid-cols-3 gap-3">
         {PEGANGAN.map(([judul, isi]) => <div key={judul} className="card p-4"><p className="font-semibold mb-1">{judul}</p><p>{isi}</p></div>)}
-      </div>
+      </div></Reveal>
 
-      <div className="grid md:grid-cols-2 gap-6 mt-12">
+      <Reveal><div className="grid md:grid-cols-2 gap-6 mt-12">
         <div><h2 className="text-xl mb-2">Visi</h2><p>Membuat siapa pun di Tuban dan sekitarnya mudah menemukan buku bacaan yang pas, tanpa harus ke kota besar.</p></div>
         <div><h2 className="text-xl mb-2">Misi</h2>
           <ul className="list-disc ml-5">
@@ -60,12 +61,12 @@ export default function Tentang() {
             <li>Menjaga harga, stok, dan status pesanan tetap jelas.</li>
             <li>Membalas pertanyaan pembeli dengan ramah.</li>
           </ul></div>
-      </div>
+      </div></Reveal>
 
-      <h2 className="text-xl mt-12 mb-3">Tim</h2>
+      <Reveal><h2 className="text-xl mt-12 mb-3">Tim</h2>
       <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {TIM.map((t) => <li key={t.nama} className="card p-4"><p className="font-semibold">{t.nama}</p><p className="text-sm">{t.peran}</p></li>)}
-      </ul>
+      </ul></Reveal>
 
       <p className="text-sm mt-12 border-t pt-4">Catatan: BUKAku adalah proyek akhir mata kuliah Multimedia di Universitas PGRI Ronggolawe Tuban. Cerita toko di atas fiktif. Pembayaran memakai Midtrans mode uji, harga dan stok hanya simulasi, dan data buku serta sampul berasal dari Open Library (openlibrary.org).</p>
     </section>

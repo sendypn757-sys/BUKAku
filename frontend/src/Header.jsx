@@ -8,7 +8,7 @@ export default function Header({ count, user }) {
   const search = (e) => { e.preventDefault(); go(`/?q=${encodeURIComponent(q)}`) }
   const link = ({ isActive }) => `px-3 py-3 whitespace-nowrap border-b-2 ${isActive ? 'border-marun text-marun font-semibold' : 'border-transparent'}`
   return (
-    <header className="bg-krem border-b border-cokelat/15">
+    <header className="bg-white border-b border-cokelat/15">
       <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2">
           <img src="/logo.png" alt="" className="w-11 h-11 rounded-lg" />
@@ -22,7 +22,7 @@ export default function Header({ count, user }) {
           <button aria-label="Cari" className="bg-marun text-krem px-4 hover:bg-tua"><SearchIcon /></button>
         </form>
         <div className="flex items-center gap-4 text-sm font-medium">
-          <Link to="/keranjang" className="py-2 flex items-center gap-1"><CartIcon />Keranjang ({count})</Link>
+          <Link to="/keranjang" className="py-2 flex items-center gap-1"><CartIcon />Keranjang <span key={count} className="pop">({count})</span></Link>
           {user?.role === 'admin' && <Link to="/admin" className="py-2">Admin</Link>}
           <Link to={user ? '/profil' : '/masuk'} className="py-2 flex items-center gap-1"><UserIcon />{user ? user.name : 'Masuk / Daftar'}</Link>
         </div>

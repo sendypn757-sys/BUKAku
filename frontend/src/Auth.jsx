@@ -22,9 +22,9 @@ export default function Auth({ login }) {
   return (
     <div className="min-h-screen grid md:grid-cols-2">
       <aside className="hidden md:block relative bg-tua">
-        <img src={isNew ? '/img/auth-daftar.webp' : '/img/auth-masuk.webp'} alt="" className="absolute inset-0 w-full h-full object-cover object-top" />
+        <img key={isNew} src={isNew ? '/img/auth-daftar.webp' : '/img/auth-masuk.webp'} alt="" className="absolute inset-0 w-full h-full object-cover object-top fade-in" />
       </aside>
-      <main className="bg-krem p-6 md:p-8 flex flex-col">
+      <main className="bg-white p-6 md:p-8 flex flex-col">
         <Link to="/" className="self-end text-marun underline py-2">← Kembali ke Beranda</Link>
         <form onSubmit={submit} className="w-full max-w-sm m-auto flex flex-col gap-3 py-6">
           <Link to="/" className="md:hidden self-center flex items-center gap-2 mb-2"><img src="/logo.png" alt="" className="w-12 h-12 rounded-lg" /><span className="text-2xl font-bold text-marun serif">BUKA<span className="text-emas">ku</span></span></Link>
