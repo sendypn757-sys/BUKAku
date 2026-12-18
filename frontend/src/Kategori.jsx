@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { books, catColor } from './data'
 import BookCard from './BookCard'
@@ -12,8 +12,10 @@ export default function Kategori({ add }) {
   const [min, setMin] = useState('')
   const [max, setMax] = useState('')
   const [rating, setRating] = useState(0)
+  const [limit, setLimit] = useState(30)
   const cats = [...new Set(books.map((b) => b.category))]
   const cat = cats.includes(params.get('k')) ? params.get('k') : 'Semua'
+  useEffect(() => { setLimit(30) }, [cat, sort, min, max, rating])
   const choose = (c) => setParams(c === 'Semua' ? {} : { k: c })
   const list = books
     .filter((b) => (cat === 'Semua' || b.category === cat) && (min === '' || b.price >= Number(min)) &&
@@ -59,7 +61,12 @@ export default function Kategori({ add }) {
         </details>
         <h2 className="text-xl mt-6 mb-3">{cat === 'Semua' ? 'Semua Koleksi Buku' : `Koleksi Buku - ${cat}`}</h2>
         {!list.length && <p className="card p-6">Tidak ada buku yang cocok dengan filter ini.</p>}
-        <div className="stagger grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">{list.map((b) => <BookCard key={b.id} book={b} add={add} />)}</div>
+        <div className="stagger grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">{list.slice(0, limit).map((b) => <BookCard key={b.id} book={b} add={add} />)}</div>
+        {list.length > limit && (
+          <div className="text-center mt-5">
+            <button onClick={() => setLimit(limit + 30)} className="btn px-6">Tampilkan lebih banyak ({list.length - limit} lagi)</button>
+          </div>
+        )}
       </div>
     </>
   )

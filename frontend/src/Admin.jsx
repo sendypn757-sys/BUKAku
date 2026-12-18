@@ -6,23 +6,44 @@ import { rupiah } from './data'
 const TABS = ['Dashboard', 'Buku', 'Pesanan', 'Pengguna']
 const STATUSES = ['Menunggu pembayaran', 'Dibayar', 'Dikemas', 'Dikirim', 'Selesai', 'Dibatalkan']
 
-export default function Admin({ user }) {
+export default function Admin({ user, logout }) {
   const [tab, setTab] = useState('Dashboard')
-  if (user?.role !== 'admin') return <p className="p-4">Halaman ini khusus admin. <Link to="/masuk" className="underline">Masuk</Link></p>
+  if (user?.role !== 'admin') return (
+    <div className="min-h-screen grid place-items-center p-6 bg-gray-50">
+      <div className="card p-6 max-w-sm text-center flex flex-col gap-3">
+        <h1 className="text-2xl">Khusus admin</h1>
+        <p>Masuk dengan akun admin untuk membuka halaman ini.</p>
+        <Link to="/masuk" className="btn">Masuk</Link>
+        <Link to="/" className="text-marun underline py-2">Ke toko</Link>
+      </div>
+    </div>
+  )
   return (
-    <div className="md:flex min-h-[70vh]">
-      <nav className="md:w-48 bg-tua text-krem p-3 flex md:flex-col gap-1 overflow-x-auto" aria-label="Menu admin">
-        {TABS.map((t) => (
-          <button key={t} onClick={() => setTab(t)} aria-current={t === tab}
-            className={`text-left rounded-lg px-3 py-3 ${t === tab ? 'bg-emas text-cokelat' : ''}`}>{t}</button>
-        ))}
-      </nav>
-      <section className="flex-1 p-4 overflow-x-auto">
+    <div className="min-h-screen md:flex bg-gray-50">
+      <aside className="md:w-56 md:shrink-0 bg-tua text-krem flex flex-col md:min-h-screen">
+        <div className="p-4 flex items-center gap-2 border-b border-krem/20">
+          <img src="/logo.png" alt="" className="h-8 w-auto" />
+          <span className="font-bold serif">BUKAku</span>
+          <span className="text-xs bg-krem text-tua rounded px-2 py-0.5">Admin</span>
+        </div>
+        <nav aria-label="Menu admin" className="flex md:flex-col overflow-x-auto p-2 gap-1">
+          {TABS.map((t) => (
+            <button key={t} onClick={() => setTab(t)} aria-current={t === tab ? 'page' : undefined}
+              className={`text-left rounded-lg px-3 py-3 whitespace-nowrap ${t === tab ? 'bg-krem text-tua font-semibold' : 'hover:bg-krem/10'}`}>{t}</button>
+          ))}
+        </nav>
+        <div className="md:mt-auto p-2 flex md:flex-col gap-1 border-t border-krem/20 text-sm">
+          <p className="hidden md:block px-3 py-2 truncate">{user.name}</p>
+          <Link to="/" className="rounded-lg px-3 py-3 hover:bg-krem/10">Lihat toko</Link>
+          <button onClick={logout} className="text-left rounded-lg px-3 py-3 hover:bg-krem/10">Keluar</button>
+        </div>
+      </aside>
+      <main className="flex-1 min-w-0 p-4 md:p-6 overflow-x-auto">
         {tab === 'Dashboard' && <Dashboard />}
         {tab === 'Buku' && <Books />}
         {tab === 'Pesanan' && <Orders />}
         {tab === 'Pengguna' && <Users />}
-      </section>
+      </main>
     </div>
   )
 }

@@ -248,5 +248,755 @@
   "title": "Guns, Germs, and Steel",
   "author": "Jared Diamond",
   "category": "Sejarah"
+ },
+ {
+  "title": "Gadis Kretek",
+  "author": "Ratih Kumala",
+  "category": "Novel"
+ },
+ {
+  "title": "Laut Bercerita",
+  "author": "Leila S. Chudori",
+  "category": "Novel"
+ },
+ {
+  "title": "Sepatu Dahlan",
+  "author": "Khrisna Pabichara",
+  "category": "Novel"
+ },
+ {
+  "title": "Ketika Cinta Bertasbih",
+  "author": "Habiburrahman El Shirazy",
+  "category": "Novel"
+ },
+ {
+  "title": "5 cm",
+  "author": "Donny Dhirgantoro",
+  "category": "Novel"
+ },
+ {
+  "title": "Tenggelamnya Kapal Van Der Wijck",
+  "author": "Hamka",
+  "category": "Novel"
+ },
+ {
+  "title": "Siti Nurbaya",
+  "author": "Marah Rusli",
+  "category": "Novel"
+ },
+ {
+  "title": "Salah Asuhan",
+  "author": "Abdoel Moeis",
+  "category": "Novel"
+ },
+ {
+  "title": "Para Priyayi",
+  "author": "Umar Kayam",
+  "category": "Novel"
+ },
+ {
+  "title": "Orang-Orang Bloomington",
+  "author": "Budi Darma",
+  "category": "Novel"
+ },
+ {
+  "title": "Lelaki Harimau",
+  "author": "Eka Kurniawan",
+  "category": "Novel"
+ },
+ {
+  "title": "Jalan Tak Ada Ujung",
+  "author": "Mochtar Lubis",
+  "category": "Novel"
+ },
+ {
+  "title": "Burung-Burung Manyar",
+  "author": "Y. B. Mangunwijaya",
+  "category": "Novel"
+ },
+ {
+  "title": "Rindu",
+  "author": "Tere Liye",
+  "category": "Novel"
+ },
+ {
+  "title": "Hujan",
+  "author": "Tere Liye",
+  "category": "Novel"
+ },
+ {
+  "title": "Bumi",
+  "author": "Tere Liye",
+  "category": "Novel"
+ },
+ {
+  "title": "Padang Bulan",
+  "author": "Andrea Hirata",
+  "category": "Novel"
+ },
+ {
+  "title": "Edensor",
+  "author": "Andrea Hirata",
+  "category": "Novel"
+ },
+ {
+  "title": "Cinta di Dalam Gelas",
+  "author": "Andrea Hirata",
+  "category": "Novel"
+ },
+ {
+  "title": "Anak Semua Bangsa",
+  "author": "Pramoedya Ananta Toer",
+  "category": "Novel"
+ },
+ {
+  "title": "Jejak Langkah",
+  "author": "Pramoedya Ananta Toer",
+  "category": "Novel"
+ },
+ {
+  "title": "Rumah Kaca",
+  "author": "Pramoedya Ananta Toer",
+  "category": "Novel"
+ },
+ {
+  "title": "The Catcher in the Rye",
+  "author": "J. D. Salinger",
+  "category": "Novel"
+ },
+ {
+  "title": "Brave New World",
+  "author": "Aldous Huxley",
+  "category": "Novel"
+ },
+ {
+  "title": "Norwegian Wood",
+  "author": "Haruki Murakami",
+  "category": "Novel"
+ },
+ {
+  "title": "The Hobbit",
+  "author": "J. R. R. Tolkien",
+  "category": "Novel"
+ },
+ {
+  "title": "The Fellowship of the Ring",
+  "author": "J. R. R. Tolkien",
+  "category": "Novel"
+ },
+ {
+  "title": "The Lion, the Witch and the Wardrobe",
+  "author": "C. S. Lewis",
+  "category": "Novel"
+ },
+ {
+  "title": "A Game of Thrones",
+  "author": "George R. R. Martin",
+  "category": "Novel"
+ },
+ {
+  "title": "Harry Potter and the Chamber of Secrets",
+  "author": "J. K. Rowling",
+  "category": "Novel"
+ },
+ {
+  "title": "Harry Potter and the Prisoner of Azkaban",
+  "author": "J. K. Rowling",
+  "category": "Novel"
+ },
+ {
+  "title": "The Name of the Wind",
+  "author": "Patrick Rothfuss",
+  "category": "Novel"
+ },
+ {
+  "title": "Dune",
+  "author": "Frank Herbert",
+  "category": "Novel"
+ },
+ {
+  "title": "Murder on the Orient Express",
+  "author": "Agatha Christie",
+  "category": "Novel"
+ },
+ {
+  "title": "And Then There Were None",
+  "author": "Agatha Christie",
+  "category": "Novel"
+ },
+ {
+  "title": "The Hound of the Baskervilles",
+  "author": "Arthur Conan Doyle",
+  "category": "Novel"
+ },
+ {
+  "title": "A Study in Scarlet",
+  "author": "Arthur Conan Doyle",
+  "category": "Novel"
+ },
+ {
+  "title": "The Da Vinci Code",
+  "author": "Dan Brown",
+  "category": "Novel"
+ },
+ {
+  "title": "Angels & Demons",
+  "author": "Dan Brown",
+  "category": "Novel"
+ },
+ {
+  "title": "Gone Girl",
+  "author": "Gillian Flynn",
+  "category": "Novel"
+ },
+ {
+  "title": "The Girl with the Dragon Tattoo",
+  "author": "Stieg Larsson",
+  "category": "Novel"
+ },
+ {
+  "title": "Ender's Game",
+  "author": "Orson Scott Card",
+  "category": "Novel"
+ },
+ {
+  "title": "The Hunger Games",
+  "author": "Suzanne Collins",
+  "category": "Novel"
+ },
+ {
+  "title": "Percy Jackson and the Lightning Thief",
+  "author": "Rick Riordan",
+  "category": "Novel"
+ },
+ {
+  "title": "Fahrenheit 451",
+  "author": "Ray Bradbury",
+  "category": "Novel"
+ },
+ {
+  "title": "The Clean Coder",
+  "author": "Robert C. Martin",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Clean Architecture",
+  "author": "Robert C. Martin",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Structure and Interpretation of Computer Programs",
+  "author": "Harold Abelson",
+  "category": "Teknologi"
+ },
+ {
+  "title": "The Mythical Man-Month",
+  "author": "Frederick P. Brooks Jr.",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Head First Design Patterns",
+  "author": "Eric Freeman",
+  "category": "Teknologi"
+ },
+ {
+  "title": "JavaScript: The Good Parts",
+  "author": "Douglas Crockford",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Learning Python",
+  "author": "Mark Lutz",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Fluent Python",
+  "author": "Luciano Ramalho",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Python Crash Course",
+  "author": "Eric Matthes",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Automate the Boring Stuff with Python",
+  "author": "Al Sweigart",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Designing Data-Intensive Applications",
+  "author": "Martin Kleppmann",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Cracking the Coding Interview",
+  "author": "Gayle Laakmann McDowell",
+  "category": "Teknologi"
+ },
+ {
+  "title": "The Art of Computer Programming",
+  "author": "Donald E. Knuth",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Computer Networking: A Top-Down Approach",
+  "author": "James F. Kurose",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Operating System Concepts",
+  "author": "Abraham Silberschatz",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Artificial Intelligence: A Modern Approach",
+  "author": "Stuart Russell",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Deep Learning",
+  "author": "Ian Goodfellow",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",
+  "author": "Aurélien Géron",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Learning SQL",
+  "author": "Alan Beaulieu",
+  "category": "Teknologi"
+ },
+ {
+  "title": "Pro Git",
+  "author": "Scott Chacon",
+  "category": "Teknologi"
+ },
+ {
+  "title": "The Food Lab",
+  "author": "J. Kenji López-Alt",
+  "category": "Kuliner"
+ },
+ {
+  "title": "Essentials of Classic Italian Cooking",
+  "author": "Marcella Hazan",
+  "category": "Kuliner"
+ },
+ {
+  "title": "How to Cook Everything",
+  "author": "Mark Bittman",
+  "category": "Kuliner"
+ },
+ {
+  "title": "The Omnivore's Dilemma",
+  "author": "Michael Pollan",
+  "category": "Kuliner"
+ },
+ {
+  "title": "The Flavor Bible",
+  "author": "Karen Page",
+  "category": "Kuliner"
+ },
+ {
+  "title": "Plenty",
+  "author": "Yotam Ottolenghi",
+  "category": "Kuliner"
+ },
+ {
+  "title": "Jerusalem",
+  "author": "Yotam Ottolenghi",
+  "category": "Kuliner"
+ },
+ {
+  "title": "On Food and Cooking",
+  "author": "Harold McGee",
+  "category": "Kuliner"
+ },
+ {
+  "title": "Coconut & Sambal",
+  "author": "Lara Lee",
+  "category": "Kuliner"
+ },
+ {
+  "title": "The Art of Simple Food",
+  "author": "Alice Waters",
+  "category": "Kuliner"
+ },
+ {
+  "title": "Goodnight Moon",
+  "author": "Margaret Wise Brown",
+  "category": "Anak"
+ },
+ {
+  "title": "The Cat in the Hat",
+  "author": "Dr. Seuss",
+  "category": "Anak"
+ },
+ {
+  "title": "Green Eggs and Ham",
+  "author": "Dr. Seuss",
+  "category": "Anak"
+ },
+ {
+  "title": "The Giving Tree",
+  "author": "Shel Silverstein",
+  "category": "Anak"
+ },
+ {
+  "title": "Brown Bear, Brown Bear, What Do You See?",
+  "author": "Bill Martin Jr.",
+  "category": "Anak"
+ },
+ {
+  "title": "Corduroy",
+  "author": "Don Freeman",
+  "category": "Anak"
+ },
+ {
+  "title": "The Tale of Peter Rabbit",
+  "author": "Beatrix Potter",
+  "category": "Anak"
+ },
+ {
+  "title": "Winnie-the-Pooh",
+  "author": "A. A. Milne",
+  "category": "Anak"
+ },
+ {
+  "title": "Alice's Adventures in Wonderland",
+  "author": "Lewis Carroll",
+  "category": "Anak"
+ },
+ {
+  "title": "The Wind in the Willows",
+  "author": "Kenneth Grahame",
+  "category": "Anak"
+ },
+ {
+  "title": "Charlie and the Chocolate Factory",
+  "author": "Roald Dahl",
+  "category": "Anak"
+ },
+ {
+  "title": "James and the Giant Peach",
+  "author": "Roald Dahl",
+  "category": "Anak"
+ },
+ {
+  "title": "The BFG",
+  "author": "Roald Dahl",
+  "category": "Anak"
+ },
+ {
+  "title": "Holes",
+  "author": "Louis Sachar",
+  "category": "Anak"
+ },
+ {
+  "title": "The Wonderful Wizard of Oz",
+  "author": "L. Frank Baum",
+  "category": "Anak"
+ },
+ {
+  "title": "The Power of Now",
+  "author": "Eckhart Tolle",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "Think and Grow Rich",
+  "author": "Napoleon Hill",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "Man's Search for Meaning",
+  "author": "Viktor E. Frankl",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "Grit",
+  "author": "Angela Duckworth",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "The Power of Habit",
+  "author": "Charles Duhigg",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "Thinking, Fast and Slow",
+  "author": "Daniel Kahneman",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "Awaken the Giant Within",
+  "author": "Anthony Robbins",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "The Four Agreements",
+  "author": "Don Miguel Ruiz",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "Ikigai",
+  "author": "Héctor García",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "The Courage to Be Disliked",
+  "author": "Ichiro Kishimi",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "Daring Greatly",
+  "author": "Brené Brown",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "Essentialism",
+  "author": "Greg McKeown",
+  "category": "Pengembangan Diri"
+ },
+ {
+  "title": "Homo Deus",
+  "author": "Yuval Noah Harari",
+  "category": "Sejarah"
+ },
+ {
+  "title": "The Silk Roads",
+  "author": "Peter Frankopan",
+  "category": "Sejarah"
+ },
+ {
+  "title": "SPQR",
+  "author": "Mary Beard",
+  "category": "Sejarah"
+ },
+ {
+  "title": "A People's History of the United States",
+  "author": "Howard Zinn",
+  "category": "Sejarah"
+ },
+ {
+  "title": "The Diary of a Young Girl",
+  "author": "Anne Frank",
+  "category": "Sejarah"
+ },
+ {
+  "title": "The Rise and Fall of the Third Reich",
+  "author": "William L. Shirer",
+  "category": "Sejarah"
+ },
+ {
+  "title": "A History of Modern Indonesia",
+  "author": "M. C. Ricklefs",
+  "category": "Sejarah"
+ },
+ {
+  "title": "Max Havelaar",
+  "author": "Multatuli",
+  "category": "Sejarah"
+ },
+ {
+  "title": "Soekarno: An Autobiography as Told to Cindy Adams",
+  "author": "Cindy Adams",
+  "category": "Sejarah"
+ },
+ {
+  "title": "Catatan Seorang Demonstran",
+  "author": "Soe Hok Gie",
+  "category": "Sejarah"
+ },
+ {
+  "title": "The Lean Startup",
+  "author": "Eric Ries",
+  "category": "Bisnis"
+ },
+ {
+  "title": "Zero to One",
+  "author": "Peter Thiel",
+  "category": "Bisnis"
+ },
+ {
+  "title": "Good to Great",
+  "author": "Jim Collins",
+  "category": "Bisnis"
+ },
+ {
+  "title": "The E-Myth Revisited",
+  "author": "Michael E. Gerber",
+  "category": "Bisnis"
+ },
+ {
+  "title": "Start with Why",
+  "author": "Simon Sinek",
+  "category": "Bisnis"
+ },
+ {
+  "title": "The Intelligent Investor",
+  "author": "Benjamin Graham",
+  "category": "Bisnis"
+ },
+ {
+  "title": "The Psychology of Money",
+  "author": "Morgan Housel",
+  "category": "Bisnis"
+ },
+ {
+  "title": "Blue Ocean Strategy",
+  "author": "W. Chan Kim",
+  "category": "Bisnis"
+ },
+ {
+  "title": "Influence",
+  "author": "Robert B. Cialdini",
+  "category": "Bisnis"
+ },
+ {
+  "title": "Never Split the Difference",
+  "author": "Chris Voss",
+  "category": "Bisnis"
+ },
+ {
+  "title": "The Hard Thing About Hard Things",
+  "author": "Ben Horowitz",
+  "category": "Bisnis"
+ },
+ {
+  "title": "Hooked",
+  "author": "Nir Eyal",
+  "category": "Bisnis"
+ },
+ {
+  "title": "Built to Last",
+  "author": "Jim Collins",
+  "category": "Bisnis"
+ },
+ {
+  "title": "The Innovator's Dilemma",
+  "author": "Clayton M. Christensen",
+  "category": "Bisnis"
+ },
+ {
+  "title": "Principles",
+  "author": "Ray Dalio",
+  "category": "Bisnis"
+ },
+ {
+  "title": "Thinking in Bets",
+  "author": "Annie Duke",
+  "category": "Bisnis"
+ },
+ {
+  "title": "Freakonomics",
+  "author": "Steven D. Levitt",
+  "category": "Bisnis"
+ },
+ {
+  "title": "The Millionaire Next Door",
+  "author": "Thomas J. Stanley",
+  "category": "Bisnis"
+ },
+ {
+  "title": "A Brief History of Time",
+  "author": "Stephen Hawking",
+  "category": "Sains"
+ },
+ {
+  "title": "Cosmos",
+  "author": "Carl Sagan",
+  "category": "Sains"
+ },
+ {
+  "title": "The Selfish Gene",
+  "author": "Richard Dawkins",
+  "category": "Sains"
+ },
+ {
+  "title": "On the Origin of Species",
+  "author": "Charles Darwin",
+  "category": "Sains"
+ },
+ {
+  "title": "Astrophysics for People in a Hurry",
+  "author": "Neil deGrasse Tyson",
+  "category": "Sains"
+ },
+ {
+  "title": "The Elegant Universe",
+  "author": "Brian Greene",
+  "category": "Sains"
+ },
+ {
+  "title": "Surely You're Joking, Mr. Feynman!",
+  "author": "Richard P. Feynman",
+  "category": "Sains"
+ },
+ {
+  "title": "The Gene",
+  "author": "Siddhartha Mukherjee",
+  "category": "Sains"
+ },
+ {
+  "title": "Silent Spring",
+  "author": "Rachel Carson",
+  "category": "Sains"
+ },
+ {
+  "title": "The Double Helix",
+  "author": "James D. Watson",
+  "category": "Sains"
+ },
+ {
+  "title": "Pale Blue Dot",
+  "author": "Carl Sagan",
+  "category": "Sains"
+ },
+ {
+  "title": "The Immortal Life of Henrietta Lacks",
+  "author": "Rebecca Skloot",
+  "category": "Sains"
+ },
+ {
+  "title": "Why We Sleep",
+  "author": "Matthew Walker",
+  "category": "Sains"
+ },
+ {
+  "title": "The Body",
+  "author": "Bill Bryson",
+  "category": "Sains"
+ },
+ {
+  "title": "A Short History of Nearly Everything",
+  "author": "Bill Bryson",
+  "category": "Sains"
+ },
+ {
+  "title": "The Structure of Scientific Revolutions",
+  "author": "Thomas S. Kuhn",
+  "category": "Sains"
+ },
+ {
+  "title": "Seven Brief Lessons on Physics",
+  "author": "Carlo Rovelli",
+  "category": "Sains"
+ },
+ {
+  "title": "The Hidden Life of Trees",
+  "author": "Peter Wohlleben",
+  "category": "Sains"
+ },
+ {
+  "title": "The Emperor of All Maladies",
+  "author": "Siddhartha Mukherjee",
+  "category": "Sains"
+ },
+ {
+  "title": "Gödel, Escher, Bach",
+  "author": "Douglas R. Hofstadter",
+  "category": "Sains"
  }
 ]

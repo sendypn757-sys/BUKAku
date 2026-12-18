@@ -5,7 +5,7 @@ import { readFileSync } from 'fs'
 import { pool } from './db.js'
 
 const list = JSON.parse(readFileSync(new URL('./data/books.json', import.meta.url), 'utf8'))
-const base = { Novel: 85000, Teknologi: 175000, Kuliner: 150000, Anak: 70000, 'Pengembangan Diri': 100000, Sejarah: 120000 }
+const base = { Novel: 85000, Teknologi: 175000, Kuliner: 150000, Anak: 70000, 'Pengembangan Diri': 100000, Sejarah: 120000, Bisnis: 140000, Sains: 130000 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const enc = encodeURIComponent
 
@@ -19,7 +19,8 @@ for (const [i, b] of list.entries()) {
   let cover = null, isbn = null
   try {
     const url = `https://openlibrary.org/search.json?title=${enc(b.title)}&author=${enc(b.author)}&limit=5&fields=cover_i,isbn`
-    const res = await fetch(url, { headers: { 'User-Agent': 'BUKAku-proyek-kuliah' } })
+    let res = await fetch(url, { headers: { 'User-Agent': 'BUKAku-proyek-kuliah' } })
+    if (res.status === 429) { await sleep(3000); res = await fetch(url, { headers: { 'User-Agent': 'BUKAku-proyek-kuliah' } }) }
     const doc = (await res.json()).docs?.find((d) => d.cover_i)
     if (doc) { cover = `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg`; isbn = doc.isbn?.[0] ?? null }
   } catch { /* tanpa internet: sampul dikosongkan */ }
@@ -31,6 +32,7 @@ for (const [i, b] of list.entries()) {
      ON CONFLICT (title) DO UPDATE SET author=$2, category=$3,
        cover_url=COALESCE($6, books.cover_url), isbn=COALESCE($7, books.isbn)`,
     [b.title, b.author, b.category, price, stock, cover, isbn])
+  if ((i + 1) % 20 === 0) console.log(`${i + 1} dari ${list.length} buku diproses...`)
   await sleep(250)
 }
 const { rows } = await pool.query('SELECT COUNT(*)::int AS n FROM books')

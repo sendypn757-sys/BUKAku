@@ -3,7 +3,7 @@ import { books, catColor } from './data'
 import BookCard from './BookCard'
 import Reveal from './Reveal'
 
-export const DESC = { Novel: 'Fiksi, romance, misteri', Teknologi: 'Pemrograman, desain, IT', Kuliner: 'Resep dan masakan Nusantara', Anak: 'Dongeng dan cerita bergambar', 'Pengembangan Diri': 'Kebiasaan, fokus, keuangan', Sejarah: 'Sejarah dan pengetahuan umum' }
+export const DESC = { Novel: 'Fiksi, romance, misteri', Teknologi: 'Pemrograman, desain, IT', Kuliner: 'Resep dan masakan Nusantara', Anak: 'Dongeng dan cerita bergambar', 'Pengembangan Diri': 'Kebiasaan, fokus, keuangan', Sejarah: 'Sejarah dan pengetahuan umum', Bisnis: 'Bisnis, investasi, kepemimpinan', Sains: 'Alam semesta, tubuh, ilmu pengetahuan' }
 
 // Banner dengan teks yang sudah ada di gambar; teks untuk pembaca layar ada di judul tersembunyi
 export function Banner({ src, ratio, title, text }) {
@@ -29,7 +29,8 @@ export default function Home({ add }) {
       <h1 className="text-2xl mb-1">Hasil pencarian: “{params.get('q')}”</h1>
       <p className="mb-4">{found.length} buku ditemukan. <Link to="/" className="underline text-marun">Hapus pencarian</Link></p>
       {!found.length && <p className="card p-6">Buku tidak ditemukan. Coba kata kunci lain atau lihat <Link to="/kategori" className="underline text-marun">semua kategori</Link>.</p>}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">{found.map((b) => <BookCard key={b.id} book={b} add={add} />)}</div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">{found.slice(0, 40).map((b) => <BookCard key={b.id} book={b} add={add} />)}</div>
+      {found.length > 40 && <p className="mt-3">Menampilkan 40 dari {found.length} buku. Persempit kata kunci, atau buka <Link to="/kategori" className="underline text-marun">Kategori</Link>.</p>}
     </section>
   )
 

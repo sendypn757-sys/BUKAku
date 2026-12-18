@@ -13,8 +13,9 @@ export default function Auth({ login }) {
     if (isNew && f.password !== f.confirm) return setError('Konfirmasi kata sandi tidak sama.')
     if (isNew && !f.terms) return setError('Setujui syarat dan ketentuan dulu.')
     try {
-      login(await api(isNew ? '/register' : '/login', { name: f.name, email: f.email, password: f.password }))
-      go('/')
+      const u = await api(isNew ? '/register' : '/login', { name: f.name, email: f.email, password: f.password })
+      login(u)
+      go(u.role === 'admin' ? '/admin' : '/')
     } catch (err) { setError(err.message) }
   }
   const switchMode = () => { setNew(!isNew); setError('') }

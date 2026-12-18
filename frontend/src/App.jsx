@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import Header from './Header'
 import Footer from './Footer'
 import Home from './Home'
@@ -20,6 +20,7 @@ export default function App() {
   const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user') || 'null'))
   const [, refresh] = useState(0)
   const { pathname } = useLocation()
+  const go = useNavigate()
   // Buku dimuat dari server setelah halaman tampil; jika gagal, data contoh dipakai
   useEffect(() => {
     api('/books').then((list) => { if (Array.isArray(list) && list.length) { books.splice(0, books.length, ...list); refresh((n) => n + 1) } }).catch(() => {})
@@ -38,6 +39,7 @@ export default function App() {
   const count = Object.values(cart).reduce((a, b) => a + b, 0)
 
   if (pathname === '/masuk') return <Auth login={login} />
+  if (pathname.startsWith('/admin')) return <Admin user={user} logout={() => { login(null); go('/') }} />
   return (
     <div className="min-h-screen flex flex-col">
       <Header count={count} user={user} />
@@ -51,7 +53,6 @@ export default function App() {
           <Route path="/checkout" element={<Checkout cart={cart} clear={() => setCart({})} />} />
           <Route path="/pesanan" element={<Orders add={addBook} />} />
           <Route path="/profil" element={<Profile user={user} logout={() => login(null)} update={(p) => login({ ...user, ...p })} />} />
-          <Route path="/admin" element={<Admin user={user} />} />
         </Routes>
       </main>
       <Footer />
